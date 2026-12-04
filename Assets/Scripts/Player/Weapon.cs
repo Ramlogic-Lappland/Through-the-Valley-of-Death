@@ -68,9 +68,13 @@ public class Weapon : MonoBehaviour
             return;
         }
             
-            
         if (!_isReloading)
             return;
+
+        if (_reloadTimer <= 0.01f)
+        {
+            AkUnitySoundEngine.PostEvent(data.GetReloadEventSound().Id, gameObject);
+        }
         
         _canShoot = false;
         _reloadTimer += Time.deltaTime;
@@ -100,7 +104,6 @@ public class Weapon : MonoBehaviour
         _canShoot = true;
         _isReloading = false;
         EventManager.Instance?.RestartUIAmmo();
-        AkUnitySoundEngine.PostEvent(data.GetReloadEventSound().Id, gameObject);
     }
     
     public void DecreaseRounds()
